@@ -1,4 +1,4 @@
-import json
+.import json
 from analizadordnm_py2 import Tokenizer, Parser
 from integration.dnm_loader import load_scene_from_ast_file
 from core.engine import GameEngine

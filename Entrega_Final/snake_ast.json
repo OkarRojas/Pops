@@ -1,0 +1,29 @@
+{
+  "bloque_estatico": {
+    "x": 120,
+    "y": 50,
+    "w": 120,
+    "h": 40,
+    "color": "#0088ff"
+  },
+  "bloque_movil": {
+    "type": "entity",
+    "class": "MovableEntity",
+    "x": 300,
+    "y": 200,
+    "color": "verde"
+  },
+  "regla_puntuacio": {
+    "evento": "linea_completada",
+    "accion": "eliminar_fila",
+    "puntuacion_linea": 100,
+    "display_only": "puntuacion_1_linea"
+  },
+  "bloque_estatico_2": {
+    "x": 350,
+    "y": 250,
+    "w": 120,
+    "h": 40,
+    "color": "BLUE"
+  }
+}

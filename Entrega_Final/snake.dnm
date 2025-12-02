@@ -3,7 +3,7 @@
 ... Static brick
 
 dpop bloque_estatico <
-    x : 150,
+    x : 120,
     y : 50,
     w : 120,
     h : 40,
@@ -21,3 +21,19 @@ dpop bloque_movil <
 >
 
 ... Controls: WASD to move the MovableEntity, ESC to quit.
+
+dpop regla_puntuacio  <
+    evento : "linea_completada",
+    accion : "eliminar_fila",
+    puntuacion_linea : 100,
+    display_only : "puntuacion_1_linea",
+
+>
+
+dpop bloque_estatico_2 <
+    x : 350,
+    y : 250,
+    w : 120,
+    h : 40,
+    color : "BLUE"
+>

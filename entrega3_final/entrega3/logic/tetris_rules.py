@@ -25,18 +25,34 @@ class TetrisRules:
         self.move_delay = float(self.cfg.get("move_delay", 0.15))
 
         # Cargar piezas personalizadas si existen en la config
-        custom_pieces = self.cfg.get("piezas")
+        custom_pieces = (
+            self.cfg.get("piezas")
+            or self.cfg.get("piezas_personalizadas")
+            or self.cfg.get("pieces")
+        )
         if isinstance(custom_pieces, dict):
-            # Sobrescribir TETROMINOS con piezas personalizadas
+            # Sobrescribir/añadir TETROMINOS con piezas personalizadas
             for piece_name, piece_coords in custom_pieces.items():
                 if isinstance(piece_coords, list):
-                    # Convertir lista de coordenadas a tuplas
-                    self.TETROMINOS[piece_name] = [tuple(coord) if isinstance(coord, list) else coord for coord in piece_coords]
+                    # Convertir lista de coordenadas a tuplas de enteros
+                    processed = []
+                    for coord in piece_coords:
+                        if isinstance(coord, list) and len(coord) == 2:
+                            processed.append((int(coord[0]), int(coord[1])))
+                        elif isinstance(coord, tuple) and len(coord) == 2:
+                            processed.append((int(coord[0]), int(coord[1])))
+                    if processed:
+                        self.TETROMINOS[piece_name] = processed
 
-        pieces_from_cfg = self.cfg.get("pieces")
-        if isinstance(pieces_from_cfg, list):
+        # Selección de piezas activas
+        active_list = (
+            self.cfg.get("piezas_activas")
+            or self.cfg.get("pieces_active")
+            or self.cfg.get("pieces")  # si era una lista de nombres
+        )
+        if isinstance(active_list, list):
             self.available_pieces = [
-                p for p in pieces_from_cfg if p in self.TETROMINOS
+                p for p in active_list if p in self.TETROMINOS
             ] or list(self.TETROMINOS.keys())
         else:
             self.available_pieces = list(self.TETROMINOS.keys())
@@ -55,6 +71,7 @@ class TetrisRules:
             "move_timer_right": 0.0,
             "last_move_left": False,
             "last_move_right": False,
+            "last_rotate": False,  # Para controlar rotación
             "is_game_over": False,
         }
         self._spawn_new_piece(state)
@@ -93,8 +110,14 @@ class TetrisRules:
             state["last_move_right"] = False
             state["move_timer_right"] = self.move_delay  # Reset cuando se suelta
             
+        # Rotación solo al presionar (no mantener)
         if rotate:
-            self._try_rotate(state)
+            if not state.get("last_rotate", False):
+                self._try_rotate(state)
+            state["last_rotate"] = True
+        else:
+            state["last_rotate"] = False
+            
         if soft_drop:
             moved = self._try_move(state, dx=0, dy=1)
             if not moved:
@@ -109,6 +132,18 @@ class TetrisRules:
         # Actualizar timers de movimiento horizontal
         state["move_timer_left"] = state.get("move_timer_left", 0) + delta_time
         state["move_timer_right"] = state.get("move_timer_right", 0) + delta_time
+
+        # Incrementar velocidad cada línea completada (20% más rápido)
+        if "last_lines_cleared" not in state:
+            state["last_lines_cleared"] = 0
+        
+        lines_now = state.get("lines_cleared", 0)
+        if lines_now > state["last_lines_cleared"]:
+            lines_diff = lines_now - state["last_lines_cleared"]
+            for _ in range(lines_diff):
+                self.gravity *= 1.2  # Aumentar 20% por cada línea
+            state["last_lines_cleared"] = lines_now
+            print(f"[TETRIS] ¡Velocidad aumentada! Líneas: {lines_now}, Nueva gravedad: {self.gravity:.2f}")
 
         fall_interval = 1.0 / self.gravity
         state["gravity_timer"] += delta_time

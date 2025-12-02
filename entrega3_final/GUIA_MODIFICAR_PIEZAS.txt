@@ -1,0 +1,97 @@
+==================================
+CÓMO MODIFICAR LAS PIEZAS DE TETRIS
+==================================
+
+UBICACIÓN: games/tetris.dnm
+BLOQUE: dpop piezas_personalizadas <...>
+
+SINTAXIS DNM:
+    NombrePieza : lpop ¿ lpop ¿ x, y ?, lpop ¿ x, y ?, ... ? ?
+
+COORDENADAS:
+- Cada pieza está definida por una lista de coordenadas (x, y)
+- (0,0) es el punto de origen (esquina superior izquierda)
+- x aumenta hacia la derecha
+- y aumenta hacia abajo
+
+==================================
+PIEZAS ESTÁNDAR ACTUALES
+==================================
+
+I - Línea horizontal de 4 bloques:
+    [0,0][1,0][2,0][3,0]
+    
+    CÓDIGO:
+    I : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 3, 0 ? ?
+
+O - Cuadrado 2x2:
+    [0,0][1,0]
+    [0,1][1,1]
+    
+    CÓDIGO:
+    O : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?
+
+T - Forma de T:
+          [1,0]
+    [0,1][1,1][2,1]
+    
+    CÓDIGO:
+    T : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+
+L - Forma de L:
+    [0,0]
+    [0,1]
+    [0,2][1,2]
+    
+    CÓDIGO:
+    L : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 0, 2 ?, lpop ¿ 1, 2 ? ?
+
+==================================
+EJEMPLOS DE MODIFICACIÓN
+==================================
+
+1. HACER LA PIEZA I MÁS LARGA (5 bloques):
+   I : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 3, 0 ?, lpop ¿ 4, 0 ? ?
+
+2. HACER LA PIEZA O MÁS GRANDE (3x3):
+   O : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 0, 2 ?, lpop ¿ 1, 2 ?, lpop ¿ 2, 2 ? ?
+
+3. PIEZA EN FORMA DE CRUZ (nueva):
+          [1,0]
+    [0,1][1,1][2,1]
+          [1,2]
+    
+    X : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 1, 2 ? ?
+
+4. PIEZA DIAGONAL (nueva):
+    [0,0]
+          [1,1]
+                [2,2]
+    
+    D : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 2 ? ?
+
+==================================
+PASOS PARA MODIFICAR
+==================================
+
+1. Abre: games/tetris.dnm
+2. Encuentra el bloque: dpop piezas_personalizadas <...>
+3. Localiza la pieza que quieres modificar (I, O, T, L, J, S, Z)
+4. Cambia las coordenadas manteniendo la sintaxis:
+   lpop ¿ lpop ¿ x, y ?, lpop ¿ x, y ?, ... ? ?
+5. Guarda el archivo
+6. Ejecuta: python runtime.py games\tetris.dnm
+
+==================================
+EJEMPLO COMPLETO DE MODIFICACIÓN
+==================================
+
+ANTES (pieza T normal):
+T : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+
+DESPUÉS (pieza T más grande):
+          [1,0]
+    [0,1][1,1][2,1]
+          [1,2]
+
+T : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 1, 2 ? ?

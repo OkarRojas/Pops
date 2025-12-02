@@ -9,7 +9,7 @@ dpop configuracion_tetris <
     alto : 20,
     gravedad : 1.0,
     puntos_por_linea : 100,
-    move_delay : 0.15
+    move_delay : 1
 >
 
 ... Piezas personalizadas (opcional)
@@ -20,8 +20,8 @@ dpop piezas_personalizadas <
     I : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 3, 0 ? ?,
     O : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?,
     T : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
-    L : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 0, 2 ?, lpop ¿ 1, 2 ? ?,
-    J : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 1, 2 ?, lpop ¿ 0, 2 ? ?,
+    L : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
+    J : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
     S : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?,
     Z : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
 >
@@ -113,8 +113,8 @@ figura_z¿
     SPOP piezaNombre = "Z",
     SPOP color = "rojo",
     POPS forma ¿
-        ¿1, 1, 1?,
-        ¿1, 1, 1?
+        ¿1, 1, 0?,
+        ¿0, 1, 1?
     ?
 ?
 
@@ -126,3 +126,7 @@ figura_j¿
         ¿1, 1, 1?
     ?
 ?
+
+dpop piezas_personalizadas <
+    X : lpop ¿ lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 1, 2 ? ?
+>

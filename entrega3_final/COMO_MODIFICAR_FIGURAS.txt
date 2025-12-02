@@ -1,0 +1,128 @@
+==================================
+EXPLICACIÓN: DOS FORMATOS DE PIEZAS
+==================================
+
+En tu tetris.dnm hay DOS bloques diferentes:
+
+1. ❌ BLOQUES "figura_X¿" (LÍNEAS 72-132) - NO SE USAN
+   - Estos bloques con sintaxis "figura_j¿" NO tienen efecto
+   - Son parseados pero el motor NO los lee
+   - Sirven solo como documentación/comentarios
+
+2. ✅ BLOQUE "piezas_personalizadas" (LÍNEA 19-26) - SÍ SE USA
+   - Este es el único bloque que el motor lee
+   - Está en configuración y funciona correctamente
+
+==================================
+CÓMO MODIFICAR LA PIEZA J
+==================================
+
+ACTUALMENTE EN EL ARCHIVO (línea 24):
+J : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 1, 2 ?, lpop ¿ 0, 2 ? ?
+
+Esto da la forma:
+    [1,0]
+    [1,1]
+    [1,2]
+[0,2]
+
+PARA CAMBIAR A LA FORMA QUE MUESTRAS EN figura_j:
+¿1, 0, 0?     →  [0,0]
+¿1, 1, 1?     →  [0,1][1,1][2,1]
+
+Debes cambiar la línea 24 a:
+J : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+
+==================================
+CONVERSIÓN: figura_X¿ → piezas_personalizadas
+==================================
+
+El formato "figura_j¿" con matrices NO funciona directamente.
+Debes convertir la matriz a coordenadas (x, y):
+
+EJEMPLO - figura_j:
+    POPS forma ¿
+        ¿1, 0, 0?,    ← Fila 0: tiene 1 en posición x=0
+        ¿1, 1, 1?     ← Fila 1: tiene 1 en x=0, x=1, x=2
+    ?
+
+CONVERSIÓN A COORDENADAS:
+- Fila 0, columna 0 = (0, 0)  ← el primer 1
+- Fila 1, columna 0 = (0, 1)  ← primer 1 de la segunda fila
+- Fila 1, columna 1 = (1, 1)  ← segundo 1 de la segunda fila
+- Fila 1, columna 2 = (2, 1)  ← tercer 1 de la segunda fila
+
+RESULTADO PARA piezas_personalizadas:
+J : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+
+==================================
+CÓMO MODIFICAR TODAS LAS PIEZAS
+==================================
+
+UBICACIÓN: Líneas 19-26 en tetris.dnm
+Bloque: dpop piezas_personalizadas <...>
+
+PIEZAS ACTUALES VS LAS DE figura_X¿:
+
+1. PIEZA I:
+   figura_I muestra: ¿1, 1, 1, 1? (horizontal)
+   Actual: lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 3, 0 ? ?
+   ✅ COINCIDE
+
+2. PIEZA O:
+   figura_o muestra: ¿1, 1? / ¿1, 1? (cuadrado 2x2)
+   Actual: lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?
+   ✅ COINCIDE
+
+3. PIEZA T:
+   figura_T muestra: ¿0, 1, 0? / ¿1, 1, 1?
+   Conversión: (1,0), (0,1), (1,1), (2,1)
+   Actual: lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+   ✅ COINCIDE
+
+4. PIEZA L:
+   figura_L muestra: ¿0, 1, 1? / ¿1, 1, 1?
+   Conversión: (1,0), (2,0), (0,1), (1,1), (2,1)
+   Actual: lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 0, 2 ?, lpop ¿ 1, 2 ? ?
+   ❌ NO COINCIDE - diferentes formas
+
+5. PIEZA J:
+   figura_j muestra: ¿1, 0, 0? / ¿1, 1, 1?
+   Conversión: (0,0), (0,1), (1,1), (2,1)
+   Actual: lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 1, 2 ?, lpop ¿ 0, 2 ? ?
+   ❌ NO COINCIDE - diferentes formas
+
+6. PIEZA S:
+   figura_s muestra: ¿0, 1, 1? / ¿1, 1, 0?
+   Conversión: (1,0), (2,0), (0,1), (1,1)
+   Actual: lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?
+   ✅ COINCIDE
+
+7. PIEZA Z:
+   figura_z muestra: ¿1, 1, 1? / ¿1, 1, 1? (¿ERROR? son iguales)
+   Debería ser: ¿1, 1, 0? / ¿0, 1, 1?
+   Conversión correcta Z: (0,0), (1,0), (1,1), (2,1)
+   Actual: lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+   ✅ COINCIDE (si se corrige figura_z)
+
+==================================
+CAMBIOS RECOMENDADOS
+==================================
+
+Para que figura_j¿ coincida con el bloque funcional, cambia la línea 24:
+
+DESDE:
+J : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 1, 2 ?, lpop ¿ 0, 2 ? ?
+
+HACIA:
+J : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
+
+==================================
+INCREMENTO DE VELOCIDAD
+==================================
+
+✅ ARREGLADO: Ahora la velocidad aumenta 20% por cada línea completada
+(antes era cada 500 puntos)
+
+Verás el mensaje:
+[TETRIS] ¡Velocidad aumentada! Líneas: X, Nueva gravedad: Y.YY

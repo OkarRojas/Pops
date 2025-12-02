@@ -10,7 +10,7 @@ if ENTREGA2_DIR not in sys.path:
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from confing import BLUE, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, FPS, WHITE, RED
+from entrega2.confing import BLUE, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, FPS, WHITE, RED
 from rendering.windows_manager import windows_manager
 from rendering.renderer import Renderer
 from input.input_handler import InputHandler
