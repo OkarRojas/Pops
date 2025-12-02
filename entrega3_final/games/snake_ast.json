@@ -1,0 +1,15 @@
+{
+  "configuracion_snake": {
+    "tipo_juego": "snake",
+    "ancho": 20,
+    "alto": 20,
+    "velocidad": 5.0,
+    "puntos_por_manzana": 30,
+    "largo_inicial": 1
+  },
+  "reglas_snake": {
+    "evento": "comer_manzana",
+    "accion": "crecer_serpiente",
+    "puntuacion": 40
+  }
+}

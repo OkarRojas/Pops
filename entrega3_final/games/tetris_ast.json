@@ -1,0 +1,271 @@
+{
+  "configuracion_tetris": {
+    "tipo_juego": "tetris",
+    "ancho": 10,
+    "alto": 20,
+    "gravedad": 1.0,
+    "puntos_por_linea": 100,
+    "move_delay": 0.15
+  },
+  "piezas_personalizadas": {
+    "I": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "O": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "T": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "L": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "J": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "S": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "Z": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "reglas_tetris": {
+    "evento": "linea_completada",
+    "accion": "eliminar_fila",
+    "puntuacion_1_linea": 100,
+    "multiplicador_velocidad": 1.2
+  },
+  "regla_fin_juego": {
+    "condicion": "pieza_alcanza_tope"
+  },
+  "regla_rotacion_piezas": {
+    "rotacion_habilitada": "si",
+    "grados_rotacion": 90,
+    "tecla_rotacion": "flecha_arriba",
+    "rotaciones_maximas": 4
+  },
+  "regla_preview_pieza": {
+    "mostrar_siguiente": "si",
+    "posicion_preview": "derecha_superior",
+    "mostrar_cola": 3
+  },
+  "figura_L": {
+    "SPOP": null,
+    "piezaNombre": "L",
+    "color": "amarillo",
+    "POPS_forma": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_T": {
+    "SPOP": null,
+    "piezaNombre": "T",
+    "color": "morado",
+    "POPS_forma": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_I": {
+    "SPOP": null,
+    "piezaNombre": "I",
+    "color": "cian",
+    "POPS_forma": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_o": {
+    "SPOP": null,
+    "piezaNombre": "O",
+    "color": "azul",
+    "POPS_forma": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_s": {
+    "SPOP": null,
+    "piezaNombre": "S",
+    "color": "verde",
+    "POPS_forma": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "figura_z": {
+    "SPOP": null,
+    "piezaNombre": "Z",
+    "color": "rojo",
+    "POPS_forma": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_j": {
+    "SPOP": null,
+    "piezaNombre": "J",
+    "color": "naranja",
+    "POPS_forma": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

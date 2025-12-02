@@ -1,0 +1,23 @@
+... Demo: static block + movable entity
+
+... Static brick
+
+dpop bloque_estatico <
+    x : 150,
+    y : 50,
+    w : 120,
+    h : 40,
+    color : "#0088ff"
+>
+
+... Movable entity (uses MovableEntity class)
+
+dpop bloque_movil <
+    type : "entity",
+    class : "MovableEntity",
+    x : 300,
+    y : 200,
+    color : "verde"
+>
+
+... Controls: WASD to move the MovableEntity, ESC to quit.
