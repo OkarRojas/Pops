@@ -3,66 +3,34 @@
     "tipo_juego": "tetris",
     "ancho": 10,
     "alto": 20,
-    "gravedad": 1.0,
-    "puntos_por_linea": 100,
-    "move_delay": 1
+    "velocidad_inicial": 1.0,
+    "incremento_velocidad": 1.2,
+    "move_delay": 0.15,
+    "puntos_por_linea": 100
   },
-  "piezas_personalizadas": {
-    "X": [
-      [
-        2,
-        0
-      ],
-      [
-        0,
-        1
-      ],
+  "figura_I": {
+    "SPOP": null,
+    "piezaNombre": "I",
+    "color": "cian",
+    "POPS_forma": [
       [
         1,
-        1
-      ],
-      [
-        2,
-        1
-      ],
-      [
         1,
-        2
+        1,
+        1
       ]
     ]
   },
-  "reglas_tetris": {
-    "evento": "linea_completada",
-    "accion": "eliminar_fila",
-    "puntuacion_1_linea": 100,
-    "multiplicador_velocidad": 1.2
-  },
-  "regla_fin_juego": {
-    "condicion": "pieza_alcanza_tope"
-  },
-  "regla_rotacion_piezas": {
-    "rotacion_habilitada": "si",
-    "grados_rotacion": 90,
-    "tecla_rotacion": "flecha_arriba",
-    "rotaciones_maximas": 4
-  },
-  "regla_preview_pieza": {
-    "mostrar_siguiente": "si",
-    "posicion_preview": "derecha_superior",
-    "mostrar_cola": 3
-  },
-  "figura_L": {
+  "figura_O": {
     "SPOP": null,
-    "piezaNombre": "L",
-    "color": "amarillo",
+    "piezaNombre": "O",
+    "color": "azul",
     "POPS_forma": [
       [
-        0,
         1,
         1
       ],
       [
-        1,
         1,
         1
       ]
@@ -85,35 +53,41 @@
       ]
     ]
   },
-  "figura_I": {
+  "figura_L": {
     "SPOP": null,
-    "piezaNombre": "I",
-    "color": "cian",
+    "piezaNombre": "L",
+    "color": "amarillo",
     "POPS_forma": [
       [
-        1,
-        1,
-        1,
-        1
-      ]
-    ]
-  },
-  "figura_o": {
-    "SPOP": null,
-    "piezaNombre": "O",
-    "color": "azul",
-    "POPS_forma": [
-      [
+        0,
         1,
         1
       ],
       [
         1,
+        1,
         1
       ]
     ]
   },
-  "figura_s": {
+  "figura_J": {
+    "SPOP": null,
+    "piezaNombre": "J",
+    "color": "naranja",
+    "POPS_forma": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_S": {
     "SPOP": null,
     "piezaNombre": "S",
     "color": "verde",
@@ -130,7 +104,7 @@
       ]
     ]
   },
-  "figura_z": {
+  "figura_Z": {
     "SPOP": null,
     "piezaNombre": "Z",
     "color": "rojo",
@@ -147,18 +121,40 @@
       ]
     ]
   },
-  "figura_j": {
+  "figura_Cruz": {
     "SPOP": null,
-    "piezaNombre": "J",
-    "color": "naranja",
+    "piezaNombre": "Cruz",
+    "color": "blanco",
     "POPS_forma": [
       [
-        1,
         0,
+        1,
         0
       ],
       [
         1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_Cr": {
+    "SPOP": null,
+    "piezaNombre": "Cr",
+    "color": "blanco",
+    "POPS_forma": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
         1,
         1
       ]

@@ -1,76 +1,59 @@
 ... ==================================
-... JUEGO: TETRIS
+... JUEGO TETRIS - CONFIGURACION COMPLETA
 ... ==================================
 
-... Configuración del juego Tetris
+... ============================================================
+... CONFIGURACION PRINCIPAL DEL JUEGO
+... ============================================================
 dpop configuracion_tetris <
     tipo_juego : "tetris",
+    
+    ... Dimensiones del tablero
     ancho : 10,
     alto : 20,
-    gravedad : 1.0,
-    puntos_por_linea : 100,
-    move_delay : 1
->
-
-... Piezas personalizadas (opcional)
-... Puedes definir tus propias formas de piezas aquí
-... Cada pieza es una lista de coordenadas (x, y) relativas
-... Si no defines piezas, se usarán las piezas estándar
-dpop piezas_personalizadas <
-    I : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 3, 0 ? ?,
-    O : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?,
-    T : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
-    L : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
-    J : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?,
-    S : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ? ?,
-    Z : lpop ¿ lpop ¿ 0, 0 ?, lpop ¿ 1, 0 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ? ?
->
-
-... Ejemplo de pieza personalizada completamente nueva:
-... dpop piezas_personalizadas <
-...     X : lpop ¿ lpop ¿ 1, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 1, 2 ? ?  ... forma de cruz
-... >
-
-... Reglas del juego
-dpop reglas_tetris <
-    evento : "linea_completada",
-    accion : "eliminar_fila",
-    puntuacion_1_linea : 100,
-    multiplicador_velocidad : 1.2
->
-
-... Regla de finalizacion del juego
-... El juego termina cuando una pieza no puede ser colocada debido a que el tope del tablero está ocupado.
-dpop regla_fin_juego  <
-    condicion : "pieza_alcanza_tope"
->
-
-... Regla para rotacion de piezas
-dpop regla_rotacion_piezas  <
-    rotacion_habilitada : "si",
-    grados_rotacion : 90,
-    tecla_rotacion : "flecha_arriba",
-    rotaciones_maximas : 4
->
-
-... Regla para preview de siguiente pieza
-dpop regla_preview_pieza  <
-    mostrar_siguiente : "si",
-    posicion_preview : "derecha_superior",
-    mostrar_cola : 3
+    
+    ... Velocidad y dificultad
+    velocidad_inicial : 1.0,
+    incremento_velocidad : 1.2,
+    move_delay : 0.15,
+    
+    ... Puntuacion
+    puntos_por_linea : 100
 >  
 
 
 ... ==================================
 ... DEFINICION DE LAS PIEZAS
 ... ==================================
+... Sintaxis figura_X¿
+...   SPOP piezaNombre = "Nombre",
+...   SPOP color = "color",
+...   POPS forma ¿
+...     ¿1, 0, 1?,  ... Cada fila de la matriz (1 = bloque, 0 = vacio)
+...     ¿1, 1, 1?
+...   ?
+... ?
+...
+... COMO MODIFICAR UNA PIEZA
+... 1. Cambia la matriz en POPS forma
+... 2. Usa 1 para bloques y 0 para espacios vacios
+... 3. Ejemplo pieza I horizontal de 5 bloques
+...    POPS forma con 1, 1, 1, 1, 1
 
-figura_L¿
-    SPOP piezaNombre  = "L",
-    SPOP color = "amarillo",
+figura_I¿
+    SPOP piezaNombre = "I",
+    SPOP color = "cian",
     POPS forma ¿
-       ¿0, 1, 1?,
-       ¿1, 1, 1?
+        ¿1, 1, 1, 1?
+    ?
+?
+
+figura_O¿
+    SPOP piezaNombre = "O",
+    SPOP color = "azul",
+    POPS forma ¿
+        ¿1, 1?,
+        ¿1, 1?
     ?
 ?
 
@@ -83,42 +66,16 @@ figura_T¿
     ?
 ?
 
-figura_I¿
-    SPOP piezaNombre = "I",
-    SPOP color = "cian",
+figura_L¿
+    SPOP piezaNombre = "L",
+    SPOP color = "amarillo",
     POPS forma ¿
-        ¿1, 1, 1, 1?
+       ¿0, 1, 1?,
+       ¿1, 1, 1?
     ?
 ?
 
-figura_o¿
-    SPOP piezaNombre = "O",
-    SPOP color = "azul",
-    POPS forma ¿
-        ¿1, 1?,
-        ¿1, 1?
-    ?
-?
-
-figura_s¿
-    SPOP piezaNombre = "S",
-    SPOP color = "verde",
-    POPS forma ¿
-        ¿0, 1, 1?,
-        ¿1, 1, 0?
-    ?
-?
-
-figura_z¿
-    SPOP piezaNombre = "Z",
-    SPOP color = "rojo",
-    POPS forma ¿
-        ¿1, 1, 0?,
-        ¿0, 1, 1?
-    ?
-?
-
-figura_j¿
+figura_J¿
     SPOP piezaNombre = "J",
     SPOP color = "naranja",
     POPS forma ¿
@@ -127,6 +84,39 @@ figura_j¿
     ?
 ?
 
-dpop piezas_personalizadas <
-    X : lpop ¿ lpop ¿ 2, 0 ?, lpop ¿ 0, 1 ?, lpop ¿ 1, 1 ?, lpop ¿ 2, 1 ?, lpop ¿ 1, 2 ? ?
->
+figura_S¿
+    SPOP piezaNombre = "S",
+    SPOP color = "verde",
+    POPS forma ¿
+        ¿0, 1, 1?,
+        ¿1, 1, 0?
+    ?
+?
+
+figura_Z¿
+    SPOP piezaNombre = "Z",
+    SPOP color = "rojo",
+    POPS forma ¿
+        ¿1, 1, 0?,
+        ¿0, 1, 1?
+    ?
+?
+
+figura_Cruz¿
+    SPOP piezaNombre = "Cruz",
+    SPOP color = "blanco",
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿1, 1, 1?,
+        ¿0, 1, 1?
+    ?
+?
+
+figura_Cr¿
+    SPOP piezaNombre = "Cr",
+    SPOP color = "blanco",
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿0, 1, 1?        
+    ?
+?

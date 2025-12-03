@@ -18,7 +18,13 @@ class TetrisRules:
 
         self.width = int(self.cfg.get("ancho", 10))
         self.height = int(self.cfg.get("alto", 20))
-        self.gravity = float(self.cfg.get("gravedad", 1.0))
+        
+        # Velocidad inicial configurable (antes era self.gravity = 1.0)
+        self.gravity = float(self.cfg.get("velocidad_inicial", self.cfg.get("gravedad", 1.0)))
+        
+        # Porcentaje de incremento de velocidad por línea (ej: 1.2 = 20%)
+        self.speed_increment = float(self.cfg.get("incremento_velocidad", 1.2))
+        
         self.score_per_line = int(self.cfg.get("puntos_por_linea", 100))
         
         # Control de velocidad de movimiento horizontal (configurable)
@@ -133,7 +139,7 @@ class TetrisRules:
         state["move_timer_left"] = state.get("move_timer_left", 0) + delta_time
         state["move_timer_right"] = state.get("move_timer_right", 0) + delta_time
 
-        # Incrementar velocidad cada línea completada (20% más rápido)
+        # Incrementar velocidad cada línea completada (porcentaje configurable)
         if "last_lines_cleared" not in state:
             state["last_lines_cleared"] = 0
         
@@ -141,9 +147,10 @@ class TetrisRules:
         if lines_now > state["last_lines_cleared"]:
             lines_diff = lines_now - state["last_lines_cleared"]
             for _ in range(lines_diff):
-                self.gravity *= 1.2  # Aumentar 20% por cada línea
+                self.gravity *= self.speed_increment  # Usar valor configurable
             state["last_lines_cleared"] = lines_now
-            print(f"[TETRIS] ¡Velocidad aumentada! Líneas: {lines_now}, Nueva gravedad: {self.gravity:.2f}")
+            increment_percent = int((self.speed_increment - 1) * 100)
+            print(f"[TETRIS] ¡Velocidad aumentada {increment_percent}%! Líneas: {lines_now}, Nueva gravedad: {self.gravity:.2f}")
 
         fall_interval = 1.0 / self.gravity
         state["gravity_timer"] += delta_time

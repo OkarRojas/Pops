@@ -11,6 +11,13 @@ class SnakeRules:
         self.initial_length = int(self.cfg.get("largo_inicial", 3))
         self.speed = float(self.cfg.get("velocidad", 5.0))
         self.score_per_food = int(self.cfg.get("puntos_por_manzana", 10))
+        # Obstáculos definidos desde DNM: dict nombre -> [[x,y], ...]
+        self.obstacles = {}
+        for name, coords in (self.cfg.get("obstaculos", {}) or {}).items():
+            # Normalizar a tuplas para comparación rápida
+            self.obstacles[name] = [(int(x), int(y)) for x, y in coords]
+        # Conjunto plano de celdas ocupadas por obstáculos
+        self.obstacle_cells = set([tuple(c) for coords in self.obstacles.values() for c in coords])
 
     def initial_state(self):
         cx = self.width // 2
@@ -25,6 +32,7 @@ class SnakeRules:
             "is_game_over": False,
             "move_timer": 0.0,
             "move_interval": 0.5 / self.speed,
+            "obstacles": self.obstacle_cells,
         }
 
     def handle_input(self, state, input_handler):
@@ -76,6 +84,7 @@ class SnakeRules:
             "is_game_over": state["is_game_over"],
             "width": self.width,
             "height": self.height,
+            "obstacles": list(self.obstacle_cells),
         }
 
     def is_game_over(self, state):
@@ -100,6 +109,11 @@ class SnakeRules:
             state["is_game_over"] = True
             return
 
+        # Colisión con obstáculos
+        if new_head in state.get("obstacles", set()):
+            state["is_game_over"] = True
+            return
+
         # Añadir nueva cabeza
         snake.insert(0, new_head)
 
@@ -118,7 +132,7 @@ class SnakeRules:
             x = random.randint(0, self.width - 1)
             y = random.randint(0, self.height - 1)
             pos = (x, y)
-            if pos not in snake:
+            if pos not in snake and pos not in self.obstacle_cells:
                 return pos
         # Si falla, retornar posición cualquiera
         return (0, 0)

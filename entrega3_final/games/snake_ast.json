@@ -5,11 +5,51 @@
     "alto": 20,
     "velocidad": 5.0,
     "puntos_por_manzana": 30,
-    "largo_inicial": 1
+    "largo_inicial": 4
   },
-  "reglas_snake": {
-    "evento": "comer_manzana",
-    "accion": "crecer_serpiente",
-    "puntuacion": 40
+  "figura_MuroSuperior": {
+    "SPOP": null,
+    "piezaNombre": "MuroSup",
+    "color": "gris",
+    "origenX": 5,
+    "origenY": 2,
+    "POPS_forma": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "figura_Cruz": {
+    "SPOP": null,
+    "piezaNombre": "Cruz",
+    "color": "blanco",
+    "origenX": 10,
+    "origenY": 12,
+    "POPS_forma": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
   }
 }

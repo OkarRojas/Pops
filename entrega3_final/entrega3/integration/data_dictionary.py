@@ -58,6 +58,67 @@ class DataDictionary:
                     for piece_name, piece_coords in value.items():
                         rules["config"]["piezas"][piece_name] = piece_coords
                 
+                # Procesar bloques figura_X¿ para Tetris
+                if k.startswith("figura_"):
+                    if "piezas" not in rules["config"]:
+                        rules["config"]["piezas"] = {}
+                    # Extraer nombre, color y forma
+                    piece_name = value.get("piezaNombre", value.get("pieZaNombre", k.replace("figura_", "").upper()))
+                    piece_shape = value.get("POPS_forma", value.get("forma", []))
+                    
+                    # Convertir matriz a coordenadas
+                    coords = []
+                    for y, row in enumerate(piece_shape):
+                        for x, cell in enumerate(row):
+                            if cell == 1:
+                                coords.append([x, y])
+                    
+                    if coords:
+                        rules["config"]["piezas"][piece_name] = coords
+                # Procesar bloques figura_X¿ para Tetris y Snake
+                if k.startswith("figura_"):
+                    # Detectar si es tetris o snake por el tipo de juego ya detectado
+                    # Tetris: acumular en 'piezas'
+                    # Snake: acumular en 'obstaculos'
+                    piece_name = value.get("piezaNombre", value.get("pieZaNombre", k.replace("figura_", "").upper()))
+                    # Algunos parsers pueden nombrar 'POPS forma' como 'POPS_forma' en el AST
+                    piece_shape = value.get("forma", value.get("POPS_forma", []))
+
+                    # Convertir matriz a coordenadas (1 = bloque)
+                    coords = []
+                    for y, row in enumerate(piece_shape):
+                        # Asegurar que row sea una lista de enteros/booleans
+                        try:
+                            iterable_row = list(row)
+                        except TypeError:
+                            iterable_row = row if isinstance(row, list) else []
+                        for x, cell in enumerate(iterable_row):
+                            if cell == 1:
+                                coords.append([x, y])
+
+                    # Offset opcional para ubicar la figura en el tablero (Snake)
+                    ox = int(value.get("origenX", 0))
+                    oy = int(value.get("origenY", 0))
+                    if ox or oy:
+                        coords = [[x + ox, y + oy] for x, y in coords]
+
+                    if coords:
+                        if rules.get("game_type") == "tetris":
+                            if "piezas" not in rules["config"]:
+                                rules["config"]["piezas"] = {}
+                            rules["config"]["piezas"][piece_name] = coords
+                        else:
+                            # Por defecto, considerar snake
+                            obst = rules["config"].setdefault("obstaculos", {})
+                            obst[piece_name] = coords
+
+                # Procesar bloque genérico de obstáculos en Snake
+                if "obstaculos" in k:
+                    # Se espera un dict: nombre -> lista de coordenadas [[x,y], ...]
+                    obst = rules["config"].setdefault("obstaculos", {})
+                    for oname, ocoords in value.items():
+                        obst[oname] = ocoords
+                
                 # Busca entidad jugador 
                 if value.get("type") == "entity" and "MovableEntity" in str(value.get("class", "")):
                     if "x" in value and "y" in value:

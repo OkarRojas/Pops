@@ -16,7 +16,7 @@ dpop bloque_movil <
     type : "entity",
     class : "MovableEntity",
     x : 300,
-    y : 200,
+    y : 100,
     color : "verde"
 >
 

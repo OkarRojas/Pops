@@ -1,226 +1,182 @@
-============================================================
-GRAMÁTICA DNM
+ESTRUCTURA BÁSICA
+-----------------
 
-============================================================
+Un archivo .dnm está formado por:
+  - Bloques de configuración (dpop)
+  - Definiciones de figuras (figura_X¿)
+  - Comentarios que empiezan con tres puntos (...)
 
-GRAMÁTICA FORMAL
-----------------
 
-<programa>       ::= <nodo>*
+SINTAXIS DE BLOQUES DPOP
+-------------------------
 
-<nodo>           ::= "dpop" <identificador> "<" <propiedades> ">"
-                   | <comentario>
+dpop nombre_bloque <
+    propiedad1 : valor1,
+    propiedad2 : valor2,
+    ...
+    propiedad_n : valor_n
+>
 
-<comentario>     ::= "..." <cualquier_texto> <nueva_linea>
-
-<identificador>  ::= <letra> ( <letra> | <digito> | "_" )*
-
-<propiedades>    ::= <propiedad> ( "," <propiedad> )*
-                   | <vacio>
-
-<propiedad>      ::= <identificador> ":" <valor>
-
-<valor>          ::= <numero>
-                   | <cadena>
-                   | <booleano>
-                   | <color>
-                   | <lista>
-
-<numero>         ::= <digito>+ ( "." <digito>+ )?
-
-<cadena>         ::= '"' <cualquier_caracter>* '"'
-
-<booleano>       ::= "si" | "no" | "true" | "false"
-
-<color>          ::= <color_nombre>
-                   | <color_hex>
-                   | <color_rgb>
-
-<color_nombre>   ::= "rojo" | "verde" | "azul" | "amarillo" 
-                   | "negro" | "blanco" | "gris"
-
-<color_hex>      ::= "#" <hex_digito>{6}
-
-<color_rgb>      ::= "(" <numero> "," <numero> "," <numero> ")"
-
-<lista>          ::= "[" <valor> ( "," <valor> )* "]"
-
-<letra>          ::= "a"..."z" | "A"..."Z"
-
-<digito>         ::= "0"..."9"
-
-<hex_digito>     ::= "0"..."9" | "a"..."f" | "A"..."F"
-
-============================================================
-EJEMPLOS DE USO
-============================================================
-
-EJEMPLO 1: Configuración de Snake
-----------------------------------
+Ejemplo real:
 dpop configuracion_snake <
     tipo_juego : "snake",
     ancho : 20,
     alto : 20,
     velocidad : 5.0,
-    puntos_por_manzana : 10,
+    puntos_por_manzana : 30,
     largo_inicial : 3
 >
 
-EJEMPLO 2: Configuración de Tetris
------------------------------------
+
+SINTAXIS DE FIGURAS
+-------------------
+
+Para Tetris y Snake se usan figuras con matrices de 0 y 1:
+
+figura_NombreFigura¿
+    SPOP piezaNombre = "Nombre",
+    SPOP color = "color",
+    SPOP origenX = columna,
+    SPOP origenY = fila,
+    POPS forma ¿
+        ¿1, 0, 1?,
+        ¿1, 1, 1?
+    ?
+?
+
+Donde:
+  - 1 = bloque sólido
+  - 0 = espacio vacío
+  - origenX, origenY = posición en el tablero (solo Snake)
+
+Ejemplo pieza de Tetris:
+figura_T¿
+    SPOP piezaNombre = "T",
+    SPOP color = "morado",
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿1, 1, 1?
+    ?
+?
+
+Ejemplo obstáculo de Snake:
+figura_Muro¿
+    SPOP piezaNombre = "Muro",
+    SPOP color = "gris",
+    SPOP origenX = 5,
+    SPOP origenY = 2,
+    POPS forma ¿
+        ¿1, 1, 1, 1, 1?
+    ?
+?
+
+CONFIGURACIÓN DE SNAKE
+----------------------
+
+dpop configuracion_snake <
+    tipo_juego : "snake",
+    ancho : 20,              ... Ancho del tablero
+    alto : 20,               ... Alto del tablero
+    velocidad : 5.0,         ... Velocidad de movimiento
+    puntos_por_manzana : 30, ... Puntos por cada manzana
+    largo_inicial : 3        ... Tamaño inicial de la serpiente
+>
+
+
+CONFIGURACIÓN DE TETRIS
+-----------------------
+
+dpop configuracion_tetris <
+    tipo_juego : "tetris",
+    ancho : 10,                  ... Ancho del tablero
+    alto : 20,                   ... Alto del tablero
+    velocidad_inicial : 1.0,     ... Velocidad de caída inicial
+    incremento_velocidad : 1.2,  ... Multiplicador por línea (20%)
+    move_delay : 0.15,           ... Delay de movimiento horizontal
+    puntos_por_linea : 100       ... Puntos por línea completada
+>
+
+
+PIEZAS DE TETRIS
+----------------
+
+Se usan las 7 piezas estándar:
+  - I: Línea de 4 bloques
+  - O: Cuadrado 2x2
+  - T: Forma de T
+  - L: Forma de L
+  - J: Forma de J (L invertida)
+  - S: Zigzag
+  - Z: Zigzag invertido
+
+Todas se definen con figura_X¿ usando matrices de 0 y 1.
+
+
+OBSTÁCULOS EN SNAKE
+-------------------
+
+Se pueden crear obstáculos usando el mismo formato de figuras.
+La serpiente muere si choca con un obstáculo.
+
+figura_Cruz¿
+    SPOP piezaNombre = "Cruz",
+    SPOP color = "blanco",
+    SPOP origenX = 10,    ... Columna donde aparece
+    SPOP origenY = 10,    ... Fila donde aparece
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿1, 1, 1?,
+        ¿0, 1, 0?
+    ?
+?
+
+
+EJEMPLO COMPLETO: SNAKE CON OBSTÁCULOS
+---------------------------------------
+
+... Configuración del juego
+dpop configuracion_snake <
+    tipo_juego : "snake",
+    ancho : 20,
+    alto : 20,
+    velocidad : 5.0,
+    puntos_por_manzana : 30,
+    largo_inicial : 3
+>
+
+... Obstáculo en forma de muro
+figura_Muro¿
+    SPOP piezaNombre = "Muro",
+    SPOP color = "gris",
+    SPOP origenX = 5,
+    SPOP origenY = 8,
+    POPS forma ¿
+        ¿1, 1, 1, 1, 1, 1?
+    ?
+?
+
+
+EJEMPLO COMPLETO: TETRIS CON PIEZAS PERSONALIZADAS
+---------------------------------------------------
+
 dpop configuracion_tetris <
     tipo_juego : "tetris",
     ancho : 10,
     alto : 20,
-    gravedad : 1.0,
+    velocidad_inicial : 1.0,
+    incremento_velocidad : 1.5,
     puntos_por_linea : 100
 >
 
-EJEMPLO 3: Bloque estático
----------------------------
-dpop bloque_pared <
-    x : 100,
-    y : 200,
-    w : 50,
-    h : 50,
-    color : "#ff0000"
->
+figura_Cruz¿
+    SPOP piezaNombre = "Cruz",
+    SPOP color = "blanco",
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿1, 1, 1?,
+        ¿0, 1, 0?
+    ?
+?
 
-EJEMPLO 4: Entidad móvil
--------------------------
-dpop jugador <
-    type : "entity",
-    class : "MovableEntity",
-    x : 400,
-    y : 300,
-    color : "verde"
->
 
-EJEMPLO 5: Regla de juego
---------------------------
-dpop regla_puntuacion <
-    evento : "linea_completada",
-    accion : "eliminar_fila",
-    puntuacion_1_linea : 100,
-    puntuacion_2_lineas : 300,
-    puntuacion_3_lineas : 500,
-    puntuacion_4_lineas : 800
->
-
-EJEMPLO 6: Comentarios
------------------------
-... Este es un comentario
-... Los comentarios comienzan con tres puntos
-
-dpop configuracion <
-    ... Configuración del juego
-    tipo_juego : "snake",
-    ... Dimensiones del tablero
-    ancho : 20,
-    alto : 20
->
-
-============================================================
-TOKENS RECONOCIDOS
-============================================================
-
-PALABRAS CLAVE:
-  dpop          - Inicio de nodo
-
-OPERADORES:
-  <             - Inicio de bloque de propiedades
-  >             - Fin de bloque de propiedades
-  :             - Separador clave-valor
-  ,             - Separador de propiedades
-
-DELIMITADORES:
-  "             - Delimitador de cadena
-  #             - Prefijo de color hexadecimal
-  (             - Inicio de tupla/lista
-  )             - Fin de tupla/lista
-  [             - Inicio de array
-  ]             - Fin de array
-
-COMENTARIOS:
-  ...           - Inicio de comentario (hasta fin de línea)
-
-LITERALES:
-  - Números enteros: 0, 1, 42, 100
-  - Números decimales: 0.5, 3.14, 5.0
-  - Cadenas: "texto", "snake", "rojo"
-  - Booleanos: si, no, true, false
-
-============================================================
-REGLAS SEMÁNTICAS
-============================================================
-
-1. ESTRUCTURA DE NODOS:
-   - Cada nodo debe tener un identificador único
-   - Los nodos deben estar delimitados por < >
-   - Las propiedades se separan con comas
-
-2. TIPOS DE DATOS:
-   - Números pueden ser enteros o decimales
-   - Cadenas deben estar entre comillas dobles
-   - Colores admiten nombres, hex (#RRGGBB) o RGB (r,g,b)
-
-3. IDENTIFICADORES:
-   - Deben comenzar con letra o guión bajo
-   - Pueden contener letras, dígitos y guiones bajos
-   - No distinguen mayúsculas/minúsculas (case-insensitive)
-
-4. COMENTARIOS:
-   - Comienzan con ... (tres puntos)
-   - Se extienden hasta el final de la línea
-   - Son ignorados por el parser
-
-5. PROPIEDADES ESPECIALES:
-   tipo_juego    - Define el tipo de juego (snake, tetris)
-   x, y          - Coordenadas de posición
-   w, h          - Dimensiones (ancho, alto)
-   color         - Color del elemento
-   type          - Tipo de elemento (entity, brick, etc.)
-   class         - Clase de implementación
-
-============================================================
-CONVENCIONES
-============================================================
-
-1. NOMBRES DE NODOS:
-   - Usar snake_case: configuracion_snake
-   - Ser descriptivos: regla_puntuacion, bloque_pared
-   - Prefijos comunes: config_, regla_, bloque_
-
-2. ORGANIZACIÓN:
-   - Colocar configuración al inicio
-   - Agrupar nodos por tipo
-   - Usar comentarios para secciones
-
-3. VALORES:
-   - Preferir nombres de colores cuando sea posible
-   - Usar números decimales para velocidades
-   - Ser explícito con tipos de juego
-
-============================================================
-EXTENSIONES FUTURAS
-============================================================
-
-Posibles extensiones del lenguaje:
-
-1. Herencia de nodos:
-   dpop bloque_verde : bloque_base <
-       color : "verde"
-   >
-
-2. Variables:
-   $ancho = 20
-   $alto = 20
-
-3. Expresiones:
-   ancho : $ancho * 2
-
-4. Condicionales:
-   if nivel > 5 then
-       velocidad : 10.0
-   end
 

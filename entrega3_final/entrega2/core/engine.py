@@ -147,6 +147,17 @@ class GameEngine(object):
                 (255, 0, 0)  # Rojo
             )
         
+        # Dibujar obstáculos
+        obstacles = game_state.get("obstacles", [])
+        for ox, oy in obstacles:
+            self.renderer.draw_rect(
+                ox * cell_width,
+                oy * cell_height,
+                cell_width - 1,
+                cell_height - 1,
+                (128, 128, 128)  # Gris
+            )
+        
         # Dibujar puntuación
         score = game_state.get("score", 0)
         try:

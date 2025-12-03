@@ -1,22 +1,113 @@
 ... ==================================
-... JUEGO: SNAKE
+... JUEGO SNAKE - CONFIGURACION COMPLETA
 ... ==================================
 
-... Configuración del juego Snake
+... ============================================================
+... CONFIGURACION PRINCIPAL DEL JUEGO
+... ============================================================
 dpop configuracion_snake <
     tipo_juego : "snake",
+    
+    ... Dimensiones del tablero
     ancho : 20,
     alto : 20,
+    
+    ... Velocidad y dificultad
     velocidad : 5.0,
+    
+    ... Puntuacion
     puntos_por_manzana : 30,
-    largo_inicial : 1
+    
+    ... Tamaño inicial de la serpiente
+    largo_inicial : 4
 >
 
-... Reglas del juego
-dpop reglas_snake <
-    evento : "comer_manzana",
-    accion : "crecer_serpiente",
-    puntuacion : 40
+... ============================================================
+... DEFINICION DE OBSTACULOS
+... ============================================================
+... Define figuras con matriz de 0/1 igual que en Tetris
+... Cada 1 es un bloque solido, 0 es espacio vacio
+... Si la serpiente choca con un obstaculo GAME OVER
+...
+... COORDENADAS
+...   origenX = columna donde empieza la figura (0 es izquierda)
+...   origenY = fila donde empieza la figura (0 es arriba)
+...
+... FORMATO
+... figura_NombreFigura¿
+...     SPOP piezaNombre = "Nombre",
+...     SPOP color = "color",
+...     SPOP origenX = columna_inicial,
+...     SPOP origenY = fila_inicial,
+...     POPS forma ¿
+...         ¿1, 1, 1?,  ... Cada fila (1 = bloque, 0 = vacio)
+...         ¿0, 1, 0?
+...     ?
+... ?
 
->
+figura_MuroSuperior¿
+    SPOP piezaNombre = "MuroSup",
+    SPOP color = "gris",
+    SPOP origenX = 5,
+    SPOP origenY = 2,
+    POPS forma ¿
+        ¿1, 1, 1, 1, 1, 1, 1, 1, 1, 1?
+    ?
+?
 
+figura_Cruz¿
+    SPOP piezaNombre = "Cruz",
+    SPOP color = "blanco",
+    SPOP origenX = 10,
+    SPOP origenY = 12,
+    POPS forma ¿
+        ¿0, 1, 0?,
+        ¿1, 1, 1?,
+        ¿0, 1, 0?
+    ?
+?
+
+... ============================================================
+... EJEMPLOS DE OBSTACULOS ADICIONALES
+... ============================================================
+... Descomenta cualquiera de estos para añadirlos al juego
+...
+... BARRERA VERTICAL
+... figura_BarreraVertical¿
+...     SPOP piezaNombre = "BarreraV",
+...     SPOP color = "rojo",
+...     SPOP origenX = 15,
+...     SPOP origenY = 5,
+...     POPS forma ¿
+...         ¿1?,
+...         ¿1?,
+...         ¿1?,
+...         ¿1?,
+...         ¿1?
+...     ?
+... ?
+...
+... ESQUINA EN L
+... figura_EsquinaL¿
+...     SPOP piezaNombre = "EsquinaL",
+...     SPOP color = "amarillo",
+...     SPOP origenX = 0,
+...     SPOP origenY = 0,
+...     POPS forma ¿
+...         ¿1, 0, 0?,
+...         ¿1, 0, 0?,
+...         ¿1, 1, 1?
+...     ?
+... ?
+...
+... BLOQUE PEQUEÑO
+... figura_Bloque¿
+...     SPOP piezaNombre = "Bloque",
+...     SPOP color = "azul",
+...     SPOP origenX = 8,
+...     SPOP origenY = 8,
+...     POPS forma ¿
+...         ¿1, 1?,
+...         ¿1, 1?
+...     ?
+... ?
